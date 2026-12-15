@@ -34,15 +34,26 @@ app_findings = pd.read_csv(
     os.path.join(BASE_DIR, "data", "NASA_FLEX_Research_Findings.csv")
 )
 
-# Initialize Gemini
-app_client = genai.Client(
-    api_key=os.environ["GEMINI_API_KEY"]
-)
+# Initialize Gemini only when needed
+def get_gemini_client():
+    api_key = os.getenv("GEMINI_API_KEY")
 
-# Retrieve NASA research passages
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY is not configured. "
+            "Set the environment variable to enable AI-generated answers."
+        )
+
+    return genai.Client(api_key=api_key)
+
+
+# Retrieve NASA research passages with similarity scores
 def retrieve_app_documents(question, top_k=5):
 
-    question_embedding = embedding_model.encode([question])
+    question_embedding = embedding_model.encode(
+        [question],
+        normalize_embeddings=True
+    )
 
     question_embedding = np.asarray(
         question_embedding,
@@ -54,11 +65,25 @@ def retrieve_app_documents(question, top_k=5):
         top_k
     )
 
-    return [
-        knowledge_chunks[index]
-        for index in indices[0]
-        if index != -1
-    ]
+    retrieved_chunks = []
+
+    for distance, index in zip(distances[0], indices[0]):
+
+        if index == -1:
+            continue
+
+        chunk = knowledge_chunks[int(index)].copy()
+
+        # Convert squared L2 distance to cosine similarity
+        similarity = 1 - (float(distance) / 2)
+
+        chunk["similarity_score"] = round(similarity, 4)
+        chunk["distance"] = round(float(distance), 4)
+
+        retrieved_chunks.append(chunk)
+
+    return retrieved_chunks
+
 
 # Generate research document answers
 def generate_app_answer(question, retrieved_chunks):
@@ -87,7 +112,7 @@ Question:
 {question}
 """
 
-    response = app_client.models.generate_content(
+    response = get_gemini_client().models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=prompt
     )
@@ -149,7 +174,7 @@ Question:
 {question}
 """
 
-    response = app_client.models.generate_content(
+    response = get_gemini_client().models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=prompt
     )
@@ -242,7 +267,7 @@ Question:
 {question}
 """
 
-    response = app_client.models.generate_content(
+    response = get_gemini_client().models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=prompt
     )
