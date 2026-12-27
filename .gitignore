@@ -5,3 +5,15 @@ __pycache__/
 !.env.example
 .streamlit/secrets.toml
 .DS_Store
+
+# NASA source documents and OCR output
+source_documents/*.pdf
+source_documents/*_ocr.txt
+
+# Generated RAG knowledge base
+knowledge_base_v2/*.json
+knowledge_base_v2/*.bin
+
+# Python cache
+__pycache__/
+*.pyc
