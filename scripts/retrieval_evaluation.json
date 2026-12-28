@@ -1,0 +1,50 @@
+[
+  {
+    "id": "methanol-oxygen-effect",
+    "question": "How does ambient oxygen concentration affect methanol droplet burning rate in microgravity?",
+    "expected_sources": ["20120016855.pdf"],
+    "labeling_basis": "The methanol extinction paper explicitly discusses burning rate versus ambient oxygen mole fraction in its Results and Discussion section (PDF page 2)."
+  },
+  {
+    "id": "methanol-conditions",
+    "question": "What oxygen concentrations and pressures were studied for methanol droplet extinction?",
+    "expected_sources": ["20120016855.pdf"],
+    "labeling_basis": "The methanol paper abstract describes 0.7 and 1 atmosphere tests and systematically lowered oxygen concentration (PDF page 1)."
+  },
+  {
+    "id": "cool-flame-definition",
+    "question": "What is cool-flame extinction during n-alkane droplet combustion in microgravity?",
+    "expected_sources": ["20140006750.pdf"],
+    "labeling_basis": "The cool-flame paper title and abstract describe low-temperature burning and extinction after radiative extinction (PDF page 1)."
+  },
+  {
+    "id": "heptane-cool-flame",
+    "question": "What observations indicate cool-flame burning after visible flame extinction in a heptane droplet?",
+    "expected_sources": ["20150023456.pdf"],
+    "labeling_basis": "The FLEX report documents heptane tests where the visible flame disappeared while vigorous vaporization continued, indicating probable cool-flame burning (PDF page 52)."
+  },
+  {
+    "id": "flex-extinction",
+    "question": "What experimental conditions and behaviors are associated with flame extinction in the FLEX experiments?",
+    "expected_sources": ["20150023456.pdf"],
+    "labeling_basis": "The FLEX report is the primary detailed report of Flame Extinguishment Experiment tests and contains the extinction observations and conditions throughout the report."
+  },
+  {
+    "id": "microgravity-combustion-conditions",
+    "question": "What combustion conditions and diagnostics are described for reduced-gravity research on the ISS?",
+    "expected_sources": ["np-2015-10-034-jsc_combustion_in_reduced_gravity-iss-mini-book-011116-508.pdf"],
+    "labeling_basis": "The NASA Researcher's Guide describes reduced-gravity combustion facilities, environments, and diagnostics across its combustion science chapters."
+  },
+  {
+    "id": "methanol-heptane-comparison",
+    "question": "How do the NASA documents discuss methanol and heptane droplet combustion in microgravity?",
+    "expected_sources": ["20120016855.pdf", "20150023456.pdf"],
+    "labeling_basis": "The methanol paper covers methanol experiments and explicitly places them alongside heptane FLEX work; the FLEX report contains the detailed heptane and methanol experiment results."
+  },
+  {
+    "id": "radiative-extinction",
+    "question": "How is radiative extinction related to subsequent cool-flame behavior in n-alkane droplets?",
+    "expected_sources": ["20140006750.pdf", "20150023456.pdf"],
+    "labeling_basis": "The cool-flame paper describes the transition after radiative extinction, while the FLEX report gives corresponding heptane test observations."
+  }
+]
